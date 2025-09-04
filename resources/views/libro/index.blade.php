@@ -30,10 +30,10 @@
                         @endif
 
                         <div class="card-body bg-white">
-                            <!-- Campo de búsqueda -->
-    <div class="mb-3">
-        <input type="text" id="buscar" class="form-control" placeholder="Buscar libro...">
-    </div>
+                            <!-- Input para buscar -->
+                            <div class="mb-3">
+                                <input type="text" id="buscar" class="form-control" placeholder="Buscar en la tabla...">
+                            </div>
                             <div class="table-responsive">
                                 <table class="table table-striped table-hover">
                                     <thead class="thead">
@@ -73,21 +73,23 @@
                                 </table>
                             </div>
                         </div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        let input = document.getElementById("buscar");
+        input.addEventListener("keyup", function() {
+            let filtro = input.value.toLowerCase();
+            let filas = document.querySelectorAll(".table tbody tr");
+
+            filas.forEach(fila => {
+                let texto = fila.textContent.toLowerCase();
+                fila.style.display = texto.includes(filtro) ? "" : "none";
+            });
+        });
+    });
+</script>
                     </div>
                     {!! $libros->links() !!}
                 </div>
             </div>
         </div>
-        <!-- Script de búsqueda -->
-<script>
-    document.getElementById("buscar").addEventListener("keyup", function() {
-        let filtro = this.value.toLowerCase();
-        let filas = document.querySelectorAll("#tablaLibros tbody tr");
-
-        filas.forEach(fila => {
-            let texto = fila.textContent.toLowerCase();
-            fila.style.display = texto.includes(filtro) ? "" : "none";
-        });
-    });
-</script>
     @endsection
